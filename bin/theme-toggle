@@ -1,0 +1,18 @@
+#!/bin/bash
+# Flip between the -dark and -light versions of the current theme (ink-dark <-> ink-light).
+
+DOTFILES_DIR="$HOME/.local/share/dotfiles"
+current=$(basename "$(readlink "$DOTFILES_DIR/current/theme")")
+
+case "$current" in
+  *-dark)  target="${current%-dark}-light" ;;
+  *-light) target="${current%-light}-dark" ;;
+  *)       notify-send "'$current' has no light/dark pair" -t 2000; exit 1 ;;
+esac
+
+if [[ ! -d $DOTFILES_DIR/themes/$target ]]; then
+  notify-send "No theme named '$target'" -t 2000
+  exit 1
+fi
+
+exec theme-set "$target"

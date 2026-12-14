@@ -2,14 +2,14 @@
 
 window {
     border-radius: 0;
-    opacity: 0.97;
-    border: 2px solid @border-color;
+    opacity: 1;
+    border: 1px solid @border-color;
     background-color: @background-color;
 }
 
 label {
-    font-family: "CaskaydiaMono Nerd Font";
-    font-size: 12pt;
+    font-family: "BlexMono Nerd Font";
+    font-size: 11pt;
     color: @label;
 }
 

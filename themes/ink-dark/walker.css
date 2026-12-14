@@ -1,0 +1,10 @@
+/* Ink Dark */
+@define-color selected-text #e8893a;
+@define-color text #e3dccd;
+@define-color base #0e0e0d;
+@define-color border #e3dccd;
+@define-color foreground #e3dccd;
+@define-color background #0e0e0d;
+@define-color muted #8a8478;
+@define-color rule #3a3833;
+@define-color accent #e8893a;

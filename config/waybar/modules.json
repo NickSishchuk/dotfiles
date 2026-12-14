@@ -19,7 +19,7 @@
 
   // Updates Count
   "custom/updates": {
-    "format": " {}",
+    "format": "pkg {}",
     "escape": true,
     "return-type": "json",
     "exec": "update-check",
@@ -31,7 +31,7 @@
 
   // Hypridle
   "custom/hypridle": {
-    "format": "",
+    "format": "idle {}",
     "return-type": "json",
     "escape": true,
     "exec-on-event": true,
@@ -53,14 +53,14 @@
 
   // Exit
   "custom/exit": {
-    "format": "",
+    "format": "⏻",
     "tooltip-format": "Exit menu",
     "on-click": "walker --theme menus -m menus:system --width 150 --minheight 1 --maxheight 600"
   },
 
     // Clock
   "clock": {
-    "format": "{:%A | %H:%M | %d.%m}",
+    "format": "{:%a %d.%m.%Y — %H:%M}",
     "format-alt": "{:%d %B %Y}",
     "tooltip": false
   },
@@ -68,18 +68,18 @@
   // CPU
   "cpu": {
     "interval": 5,
-    "format": "",
+    "format": "cpu {usage:02}%",
     "on-click": "alacritty -e btop"
   },
 
   // Pulseaudio
   "pulseaudio": {
     "scroll-step": 1,
-    "format": "{icon}",
+    "format": "vol {volume}",
     "on-click": "alacritty --class=local.wiremix -e wiremix",
     "on-click-right": "pamixer -t",
     "tooltip-format": "Playing at {volume}%",
-    "format-muted": "",
+    "format-muted": "vol mute",
     "format-icons": {
       "default": ["", "", " "]
     }
@@ -87,24 +87,24 @@
 
   // Bluetooth
   "bluetooth": {
-    "format": "",
-    "format-disabled": "󰂲",
-    "format-connected": "",
+    "format": "bt on",
+    "format-disabled": "bt off",
+    "format-connected": "bt {num_connections}",
     "tooltip-format": "Devices connected: {num_connections}",
     "on-click": "alacritty --class=local.bluetui -e bluetui"
   },
 
   // Battery
   "battery": {
-    "format": "{capacity}% {icon}",
-    "format-discharging": "{icon}",
-    "format-charging": "{icon}",
-    "format-plugged": "",
+    "format": "bat {capacity}%",
+    "format-discharging": "bat {capacity}%",
+    "format-charging": "bat {capacity}%+",
+    "format-plugged": "ac",
     "format-icons": {
       "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
       "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
     },
-    "format-full": "󰂅",
+    "format-full": "bat full",
     "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
     "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
     "on-click": "power-profile --select",
@@ -118,10 +118,10 @@
   // Network
   "network": {
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-    "format": "{icon}",
-    "format-wifi": "{icon}",
-    "format-ethernet": "󰀂",
-    "format-disconnected": "󰤮",
+    "format": "net {ifname}",
+    "format-wifi": "net {essid}",
+    "format-ethernet": "net {ifname}",
+    "format-disconnected": "net off",
     "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-disconnected": "Disconnected",
@@ -136,7 +136,7 @@
     "on-click": "ddc-brightness-popup"
   },
 "custom/filemanager": {
-    "format": "",
+    "format": "sys",
     "on-click": "mission-center",
     "tooltip-format": "Open Mission Center"
 }

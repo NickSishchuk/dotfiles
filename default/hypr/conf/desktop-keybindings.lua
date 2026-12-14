@@ -65,6 +65,7 @@ bind("CTRL + 3", function() hl.config({ input = { kb_layout = "ua" } }) end, "Sw
 -- Actions
 bind(M .. "CTRL + W", exec("uwsm app -- waypaper"), "Wallpaper")
 bind(M .. "CTRL + N", exec("hyprsunset-toggle"),    "Toggle night light")
+bind(M .. "CTRL + T", exec("theme-toggle"),         "Toggle light/dark theme")
 
 -- Walker and Elephant
 bind(M .. "R",         exec("walker"), "Launch application launcher")

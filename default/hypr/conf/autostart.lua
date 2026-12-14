@@ -4,8 +4,8 @@ hl.on("hyprland.start", function()
 
     -- ===== Theme/cursor settings =====
     hl.exec_cmd("hyprctl setcursor Breeze-Dark 24")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'")
+    -- light/dark GTK + icon theme follow the current theme folder
+    hl.exec_cmd("~/.local/share/dotfiles/bin/theme-set --gtk")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 
     -- ===== Daemons/Services =====

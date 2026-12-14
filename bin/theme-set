@@ -1,0 +1,86 @@
+#!/bin/bash
+# Switch the whole desktop to a theme folder in ~/.local/share/dotfiles/themes.
+#
+#   theme-set              list themes (current one marked)
+#   theme-set ink-light    switch theme and reload everything
+#   theme-set --gtk        re-apply only the GTK/icon settings of the current theme
+#                          (run at login, so autostart doesn't force dark mode)
+
+DOTFILES_DIR="$HOME/.local/share/dotfiles"
+THEMES_DIR="$DOTFILES_DIR/themes"
+CURRENT_LINK="$DOTFILES_DIR/current/theme"
+
+apply_gtk() {
+  local dir="$1" mode icons
+  mode=$(cat "$dir/mode" 2>/dev/null || echo dark)
+  if [[ $mode == light ]]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+  else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+  fi
+  if [[ -f $dir/icons.theme ]]; then
+    icons=$(tr -d '[:space:]' <"$dir/icons.theme")
+    gsettings set org.gnome.desktop.interface icon-theme "$icons"
+  fi
+}
+
+current=$(basename "$(readlink "$CURRENT_LINK" 2>/dev/null)")
+
+if [[ $1 == --gtk ]]; then
+  apply_gtk "$CURRENT_LINK"
+  exit 0
+fi
+
+if [[ -z $1 ]]; then
+  for d in "$THEMES_DIR"/*/; do
+    name=$(basename "$d")
+    [[ $name == "$current" ]] && echo "* $name" || echo "  $name"
+  done
+  exit 0
+fi
+
+THEME="$1"
+DIR="$THEMES_DIR/$THEME"
+if [[ ! -d $DIR ]]; then
+  notify-send "No theme named '$THEME'" -t 2000
+  exit 1
+fi
+
+mkdir -p "$DOTFILES_DIR/current"
+ln -snf "$DIR" "$CURRENT_LINK"
+
+# Same wallpaper position in the new theme if it has one, else its first wallpaper
+old_bg=$(basename "$(readlink "$DOTFILES_DIR/current/background" 2>/dev/null)")
+mapfile -t backgrounds < <(find "$DIR/backgrounds" -type f 2>/dev/null | sort)
+new_bg="${backgrounds[0]}"
+for b in "${backgrounds[@]}"; do [[ $(basename "$b") == "$old_bg" ]] && new_bg="$b"; done
+if [[ -n $new_bg ]]; then
+  ln -snf "$new_bg" "$DOTFILES_DIR/current/background"
+fi
+
+# Prompt: a theme may ship its own starship.toml
+if [[ -f $DIR/starship.toml ]]; then
+  ln -snf "$DIR/starship.toml" "$HOME/.config/starship.toml"
+else
+  ln -snf "$HOME/.config/starship/configs/config-default.toml" "$HOME/.config/starship.toml"
+fi
+
+apply_gtk "$DIR"
+
+# Reload everything that reads the theme
+hyprctl reload >/dev/null
+makoctl reload 2>/dev/null
+pkill -SIGUSR2 -x waybar          # restyle the bar
+touch "$HOME/.config/alacritty/alacritty.toml"   # alacritty live-reloads on change
+
+pkill -x swayosd-server
+setsid uwsm app -- swayosd-server >/dev/null 2>&1 &
+
+pkill -x swaybg
+setsid uwsm app -- swaybg -i "$DOTFILES_DIR/current/background" -m fill >/dev/null 2>&1 &
+
+restart-walker >/dev/null 2>&1 &
+
+notify-send "Theme" "$THEME" -t 1500

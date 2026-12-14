@@ -4,3 +4,6 @@
 @define-color border #d3c6aa;
 @define-color foreground #d3c6aa;
 @define-color background #2d353b;
+@define-color muted #859289;
+@define-color rule #475258;
+@define-color accent #dbbc7f;

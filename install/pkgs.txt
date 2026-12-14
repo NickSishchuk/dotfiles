@@ -79,6 +79,7 @@ power-profiles-daemon
 
 # Fonts, themes & icons
 ttf-jetbrains-mono-nerd
+ttf-ibmplex-mono-nerd
 noto-fonts
 noto-fonts-emoji
 otf-font-awesome

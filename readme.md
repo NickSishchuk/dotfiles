@@ -2,7 +2,7 @@
 
 [![Arch Linux](https://img.shields.io/badge/Arch-Linux-1793D1?logo=arch-linux&logoColor=white)](https://archlinux.org/)
 
-Dotfiles setup with a hardcoded Everforest theme and a small set of useful scripts.
+Dotfiles setup with the Ink theme (dark and light) and a small set of useful scripts.
 
 <img src="demo/2.png" width="600"/>
 
@@ -33,7 +33,7 @@ Quick info:
 
 ## Features
 
-- **Everforest Theme** - Hardcoded Everforest theme with the Omarchy waybar style, plus a wallpaper picker (Waypaper) and cycler for your own backgrounds
+- **Ink Theme** - Square, hairline, text-only desktop in dark and light, switchable with one key; Everforest kept as an alternative. Wallpaper picker (Waypaper) and cycler for your own backgrounds
 - **Utility Scripts** - System update checker/updater, power profile switching, monitor brightness control (DDC/CI or brightnessctl), night light & idle toggles, wallpaper cycling, and a searchable keybindings cheat-sheet — most are wired into Walker/Elephant menus
 - **Application Configs** - Configs for Alacritty, Waybar, Walker, Elephant, and more
 
@@ -181,7 +181,13 @@ Some binds differ slightly between the laptop and desktop keybinding profiles (a
 
 ## Theming & Customization
 
-Theming is hardcoded to Everforest with the Omarchy waybar style - no theme switcher, no dynamic theming. Use "Next wallpaper" (or Waypaper) to cycle/pick between your own backgrounds in [themes/everforest/backgrounds](themes/everforest/backgrounds).
+The default theme is **Ink**: ink and bone, square corners, 1px hairlines, a text-only bar and one orange accent, which marks only things waiting for you. Terminal and Neovim colours follow the Landmark editor scheme: blue for declarations, green for values, yellow for comments, purple for annotations, everything else plain. It comes in `ink-dark` and `ink-light`, each with a 1-bit dithered wallpaper.
+
+- `theme-toggle` (SUPER + CTRL + T, or "Light / dark" in the main menu) flips between `ink-dark` and `ink-light`
+- `theme-set <name>` switches to any folder in [themes](themes); `theme-set` alone lists them
+- Each theme folder holds colours for waybar, walker, alacritty, hyprland, hyprlock, mako, swayosd, gtk, btop and neovim, plus optional `starship.toml`, `mode` (dark/light, drives GTK) and `backgrounds/`
+- [everforest](themes/everforest) is still there: `theme-set everforest`
+- Neovim: link the theme into LazyVim once, `ln -snf ~/.local/share/dotfiles/current/theme/neovim.lua ~/.config/nvim/lua/plugins/theme.lua`
 
 ### Customizing Configs
 
