@@ -171,6 +171,12 @@ has_nvidia_gpu() {
     lspci | grep -i nvidia &>/dev/null
 }
 
+# Intel iGPUs from Ironlake to Haswell, plus Bay Trail (PCI vendor 8086).
+# These only work with the i965 VA-API driver, not intel-media-driver.
+has_legacy_intel_gpu() {
+    lspci -nn | grep -E 'VGA|3D|Display' | grep -qiE '\[8086:(004[26]|01[0-6][0-9a-f]|04[0-2][0-9a-f]|0a[0-2][0-9a-f]|0c[0-2][0-9a-f]|0d[0-2][0-9a-f]|0f3[1-3])\]'
+}
+
 remove_path() {
     local target="$1"
 

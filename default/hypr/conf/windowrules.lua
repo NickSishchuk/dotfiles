@@ -33,11 +33,6 @@ hl.window_rule({
     match = { class = [[([cC]hrom(e|ium)|[bB]rave-browser|Microsoft-edge|Vivaldi-stable|helium-browser)]] },
     tag   = "+chromium-based-browser",
 })
-hl.window_rule({
-    name  = "tag-firefox-based-browser",
-    match = { class = [[([fF]irefox|zen|zen-browser|zen-bin|librewolf)]] },
-    tag   = "+firefox-based-browser",
-})
 
 -- Force chromium-based browsers into a tile to deal with --app bug
 hl.window_rule({
@@ -45,25 +40,6 @@ hl.window_rule({
     match = { tag = "chromium-based-browser" },
     tile  = true,
 })
-
--- Only a subtle opacity change, but not for video sites
-hl.window_rule({ name = "chromium-opacity", match = { tag = "chromium-based-browser" }, opacity = "1 0.97" })
-hl.window_rule({ name = "firefox-opacity",  match = { tag = "firefox-based-browser" },  opacity = "1 0.97" })
-
--- Some video sites should never have opacity applied to them
-hl.window_rule({
-    name    = "video-sites-opaque",
-    match   = { initial_title = [[((?i)(?:[a-z0-9-]+\.)*youtube\.com_/|app\.zoom\.us_/wc/home)]] },
-    opacity = "1.0 1.0",
-})
-
--- No transparency on media windows
-hl.window_rule({
-    name    = "media-opaque",
-    match   = { class = [[^(zoom|vlc|mpv|org.kde.kdenlive|com.obsproject.Studio|com.github.PintaProject.Pinta|imv|org.gnome.NautilusPreviewer)$]] },
-    opacity = "1 1",
-})
-
 
 --- App specific tweaks
 

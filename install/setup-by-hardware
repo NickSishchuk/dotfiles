@@ -18,6 +18,17 @@ else
   ENV_CONF="env"
 fi
 
+# Intel iGPUs up to Haswell need the old i965 VA-API driver for hardware video
+# decoding; intel-media-driver (iHD) only supports Broadwell and newer.
+if has_legacy_intel_gpu; then
+  spinner "Installing libva-intel-driver..." paru --noconfirm --needed -S libva-intel-driver
+  UWSM_ENV="$HOME/.config/uwsm/env"
+  if ! grep -q '^export LIBVA_DRIVER_NAME=' "$UWSM_ENV" 2>/dev/null; then
+    echo 'export LIBVA_DRIVER_NAME=i965' >>"$UWSM_ENV"
+  fi
+  log_detail "Detected pre-Broadwell Intel GPU, using the i965 video driver"
+fi
+
 HARDWARE=$(detect_hardware_type)
 if [ "$HARDWARE" = "laptop" ]; then
   spinner "Installing brightnessctl..." paru --noconfirm -S brightnessctl

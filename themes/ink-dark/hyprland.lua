@@ -1,4 +1,4 @@
--- Ink Dark: square, hairline, solid. Loaded after looknfeel.lua, so these win.
+-- Ink Dark: square, hairline, no blur. Loaded after looknfeel.lua, so these win.
 hl.config({
     general = {
         gaps_in     = 4,
@@ -10,10 +10,7 @@ hl.config({
         },
     },
     decoration = {
-        rounding         = 0,
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
-        blur   = { enabled = false },
-        shadow = { enabled = false },
+        rounding = 0,
+        blur     = { enabled = false },
     },
 })

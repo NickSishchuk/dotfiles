@@ -11,29 +11,34 @@ hl.config({
         rounding       = 5,
         rounding_power = 2,
 
-        active_opacity   = 0.95,
-        inactive_opacity = 0.85,
+        -- Opaque windows: Hyprland can skip drawing whatever is behind them.
+        -- Apps with their own transparency (e.g. a terminal) can still set it.
+        active_opacity   = 1.0,
+        inactive_opacity = 1.0,
 
+        -- Cheap blur: 1 pass over the cached wallpaper only (xray). Shows behind
+        -- the layers in layerrules.lua and anything see-through.
+        -- Themes may turn it off (ink does).
         blur = {
             enabled           = true,
-            size              = 3,
-            passes            = 3,
+            size              = 4,
+            passes            = 1,
             new_optimizations = true,
-            ignore_opacity    = true,
+            ignore_opacity    = false,
             xray              = true,
         },
 
+        -- Barely visible at this alpha, but drawn every frame.
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 10,
             render_power = 2,
             color        = 0x33000000,
         },
     },
 
-    animations = {
-        enabled = true,
-    },
+    -- animations.enabled and render.* are user toggles: see settings.lua
+    -- (SUPER + Escape opens the settings menu).
 
     dwindle = {
         preserve_split = true,
