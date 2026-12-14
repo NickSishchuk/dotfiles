@@ -2,7 +2,9 @@
 # Waybar metrics that can be switched off in the settings menu (SUPER + Escape).
 # A switched-off metric prints nothing, and waybar hides the module.
 #   bar-metric cpu      cpu usage since the last call
-#   bar-metric memory   RAM in use in GiB (total minus available)
+#   bar-metric memory   RAM in use of total, like IntelliJ's memory indicator:
+#                       JSON with text "8.5 of 62g" and class p0..p100 (5% steps)
+#                       that style.css turns into a fill behind the text
 
 SETTINGS="$HOME/.config/dotfiles/settings.lua"
 
@@ -25,8 +27,12 @@ case "$1" in
     printf 'cpu %02d%%\n' "$usage"
     ;;
   memory)
-    enabled memory || exit 0
+    enabled memory || { echo '{"text": ""}'; exit 0; }
     awk '/^MemTotal:/ { t = $2 } /^MemAvailable:/ { a = $2 }
-         END { printf "ram %.1fg\n", (t - a) / 1048576 }' /proc/meminfo
+         END {
+           u = t - a; pct = u * 100 / t
+           printf "{\"text\": \"%.1f of %dg\", \"class\": \"p%d\", \"tooltip\": \"ram: %.1f GiB used of %.1f GiB (%d%%)\"}\n",
+                  u / 1048576, t / 1048576, int((pct + 2.5) / 5) * 5, u / 1048576, t / 1048576, pct + 0.5
+         }' /proc/meminfo
     ;;
 esac

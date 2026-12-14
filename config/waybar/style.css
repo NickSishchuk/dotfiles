@@ -107,3 +107,30 @@ tooltip {
 tooltip label {
     color: @foreground;
 }
+
+/* RAM like IntelliJ's memory indicator: a flat fill behind the text shows how
+   full memory is. bar-metric sets the class in 5% steps. */
+#custom-memory {
+    padding: 0 6px;
+}
+#custom-memory.p0 { background-image: linear-gradient(to right, @rule 0%, transparent 0%); }
+#custom-memory.p5 { background-image: linear-gradient(to right, @rule 5%, transparent 5%); }
+#custom-memory.p10 { background-image: linear-gradient(to right, @rule 10%, transparent 10%); }
+#custom-memory.p15 { background-image: linear-gradient(to right, @rule 15%, transparent 15%); }
+#custom-memory.p20 { background-image: linear-gradient(to right, @rule 20%, transparent 20%); }
+#custom-memory.p25 { background-image: linear-gradient(to right, @rule 25%, transparent 25%); }
+#custom-memory.p30 { background-image: linear-gradient(to right, @rule 30%, transparent 30%); }
+#custom-memory.p35 { background-image: linear-gradient(to right, @rule 35%, transparent 35%); }
+#custom-memory.p40 { background-image: linear-gradient(to right, @rule 40%, transparent 40%); }
+#custom-memory.p45 { background-image: linear-gradient(to right, @rule 45%, transparent 45%); }
+#custom-memory.p50 { background-image: linear-gradient(to right, @rule 50%, transparent 50%); }
+#custom-memory.p55 { background-image: linear-gradient(to right, @rule 55%, transparent 55%); }
+#custom-memory.p60 { background-image: linear-gradient(to right, @rule 60%, transparent 60%); }
+#custom-memory.p65 { background-image: linear-gradient(to right, @rule 65%, transparent 65%); }
+#custom-memory.p70 { background-image: linear-gradient(to right, @rule 70%, transparent 70%); }
+#custom-memory.p75 { background-image: linear-gradient(to right, @rule 75%, transparent 75%); }
+#custom-memory.p80 { background-image: linear-gradient(to right, @rule 80%, transparent 80%); }
+#custom-memory.p85 { background-image: linear-gradient(to right, @rule 85%, transparent 85%); }
+#custom-memory.p90 { background-image: linear-gradient(to right, @rule 90%, transparent 90%); }
+#custom-memory.p95 { background-image: linear-gradient(to right, @rule 95%, transparent 95%); }
+#custom-memory.p100 { background-image: linear-gradient(to right, @rule 100%, transparent 100%); }

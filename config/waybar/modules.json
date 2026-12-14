@@ -78,10 +78,11 @@
   },
   "custom/memory": {
     "exec": "bar-metric memory",
+    "return-type": "json",
+    "format": "ram {}",
     "interval": 5,
     "signal": 8,
     "hide-empty-text": true,
-    "tooltip": false,
     "on-click": "alacritty -e btop"
   },
 
