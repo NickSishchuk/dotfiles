@@ -50,7 +50,8 @@
         "pulseaudio",
         "bluetooth",
         "network",
-        "cpu",
+        "custom/cpu",
+        "custom/memory",
         "custom/hypridle",
         "battery",
         "custom/exit"

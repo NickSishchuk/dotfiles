@@ -66,9 +66,22 @@
   },
 
   // CPU
-  "cpu": {
+  // CPU and RAM: bar-metric prints nothing when switched off in the
+  // settings menu, which hides the module. The menu sends signal 8 to refresh.
+  "custom/cpu": {
+    "exec": "bar-metric cpu",
     "interval": 5,
-    "format": "cpu {usage:02}%",
+    "signal": 8,
+    "hide-empty-text": true,
+    "tooltip": false,
+    "on-click": "alacritty -e btop"
+  },
+  "custom/memory": {
+    "exec": "bar-metric memory",
+    "interval": 5,
+    "signal": 8,
+    "hide-empty-text": true,
+    "tooltip": false,
     "on-click": "alacritty -e btop"
   },
 

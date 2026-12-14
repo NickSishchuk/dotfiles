@@ -1,0 +1,32 @@
+#!/bin/bash
+# Waybar metrics that can be switched off in the settings menu (SUPER + Escape).
+# A switched-off metric prints nothing, and waybar hides the module.
+#   bar-metric cpu      cpu usage since the last call
+#   bar-metric memory   RAM in use (total minus available)
+
+SETTINGS="$HOME/.config/dotfiles/settings.lua"
+
+enabled() { ! grep -q "^    bar_$1 = false" "$SETTINGS" 2>/dev/null; }
+
+case "$1" in
+  cpu)
+    enabled cpu || exit 0
+    state="${XDG_RUNTIME_DIR:-/tmp}/bar-metric-cpu"
+    read -r _ user nice system idle iowait irq softirq steal _ </proc/stat
+    total=$((user + nice + system + idle + iowait + irq + softirq + steal))
+    idle=$((idle + iowait))
+    usage=0
+    if [[ -f $state ]]; then
+      read -r prev_total prev_idle <"$state"
+      dt=$((total - prev_total)) di=$((idle - prev_idle))
+      ((dt > 0)) && usage=$(((100 * (dt - di) + dt / 2) / dt))
+    fi
+    echo "$total $idle" >"$state"
+    printf 'cpu %02d%%\n' "$usage"
+    ;;
+  memory)
+    enabled memory || exit 0
+    awk '/^MemTotal:/ { t = $2 } /^MemAvailable:/ { a = $2 }
+         END { printf "ram %02d%%\n", (t - a) * 100 / t + 0.5 }' /proc/meminfo
+    ;;
+esac

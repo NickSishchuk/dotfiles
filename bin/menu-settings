@@ -1,5 +1,5 @@
 #!/bin/bash
-# Settings menu (SUPER + Escape): theme and performance toggles. Opens in a floating terminal:
+# Settings menu (SUPER + Escape): theme, performance toggles and bar metrics. Opens in a floating terminal:
 #   alacritty --class local.floating -e menu-settings
 #
 # Shows the live values from Hyprland. A change is saved to
@@ -36,6 +36,15 @@ apply() {
 
 on_off() { [[ $1 == true ]] && echo on || echo off; }
 
+# Bar metrics live only in the settings file (default on); bin/bar-metric reads them
+bar_state() { grep -q "^    bar_$1 = false" "$SETTINGS" 2>/dev/null && echo off || echo on; }
+
+# Flip a bar metric and make waybar re-run its metric modules (signal 8)
+bar_toggle() {
+  save "bar_$1" "$([[ $(bar_state "$1") == on ]] && echo false || echo true)"
+  pkill -RTMIN+8 -x waybar
+}
+
 scanout_label() {
   case "$1" in
     0) echo off ;;
@@ -62,6 +71,8 @@ while true; do
     "$(printf '%-20s %s' Animations "$(on_off "$animations")")" \
     "$(printf '%-20s %s' 'Direct scanout' "$(scanout_label "$scanout")")" \
     "$(printf '%-20s %s' 'Colour management' "$(on_off "$cm")")" \
+    "$(printf '%-20s %s' 'Bar: cpu' "$(bar_state cpu)")" \
+    "$(printf '%-20s %s' 'Bar: ram' "$(bar_state memory)")" \
     "Reset to defaults") || exit 0
 
   case "$choice" in
@@ -92,9 +103,12 @@ while true; do
         "$(on_off "$cm")" on off) || continue
       save color_management "$([[ $v == on ]] && echo true || echo false)"
       ;;
+    "Bar: cpu"*) bar_toggle cpu; continue ;;
+    "Bar: ram"*) bar_toggle memory; continue ;;
     "Reset to defaults")
       gum confirm "Forget all changes and go back to the defaults?" || continue
       rm -f "$SETTINGS"
+      pkill -RTMIN+8 -x waybar
       ;;
   esac
 

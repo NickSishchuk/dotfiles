@@ -6,6 +6,8 @@ local defaults = {
     animations       = false, -- false = everything instant
     direct_scanout   = 2,     -- fullscreen apps skip the compositor: 0 off, 1 all, 2 games only
     color_management = false, -- only does useful work on HDR / wide-gamut monitors
+    bar_cpu          = true,  -- waybar metrics, read by bin/bar-metric (not by Hyprland)
+    bar_memory       = true,
 }
 
 local s = {}

@@ -56,7 +56,8 @@ window#waybar {
     margin: 0 8px;
 }
 
-#cpu,
+#custom-cpu,
+#custom-memory,
 #bluetooth,
 #pulseaudio,
 #network,
