@@ -1,5 +1,5 @@
 #!/bin/bash
-# Settings menu (SUPER + Escape). Opens in a floating terminal:
+# Settings menu (SUPER + Escape): theme and performance toggles. Opens in a floating terminal:
 #   alacritty --class local.floating -e menu-settings
 #
 # Shows the live values from Hyprland. A change is saved to
@@ -55,14 +55,24 @@ while true; do
   animations=$(get animations:enabled)
   scanout=$(get render:direct_scanout)
   cm=$(get render:cm_enabled)
+  theme=$(basename "$(readlink "$HOME/.local/share/dotfiles/current/theme")")
 
   choice=$(gum choose --header "Settings  (Esc to close)" \
+    "$(printf '%-20s %s' Theme "$theme")" \
     "$(printf '%-20s %s' Animations "$(on_off "$animations")")" \
     "$(printf '%-20s %s' 'Direct scanout' "$(scanout_label "$scanout")")" \
     "$(printf '%-20s %s' 'Colour management' "$(on_off "$cm")")" \
     "Reset to defaults") || exit 0
 
   case "$choice" in
+    Theme*)
+      # theme-set lists the themes, marking the current one with "* "
+      mapfile -t themes < <(theme-set | sed 's/^[* ] //')
+      v=$(pick "Theme: SUPER + CTRL + T flips between the light and dark versions." \
+        "$theme" "${themes[@]}") || continue
+      [[ $v != "$theme" ]] && theme-set "$v"
+      continue
+      ;;
     Animations*)
       v=$(pick "Animations: off makes every window, workspace and menu change instant." \
         "$(on_off "$animations")" on off) || continue

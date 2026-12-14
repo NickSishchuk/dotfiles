@@ -160,7 +160,7 @@ Just press SUPER + ALT + Space -> keybindings - all bindings nicely sorted here
 **Walker & Elephant:**
 - SUPER + R = Open Walker (app launcher)
 - SUPER + ALT + Space = Main menu
-- SUPER + Escape = Settings menu (animations, direct scanout, colour management)
+- SUPER + Escape = Settings menu (theme, animations, direct scanout, colour management)
 - Main menu > System = lock/suspend/restart/shutdown
 - SUPER + V = Clipboard history
 - SUPER + Print = Screenshot menu
@@ -187,7 +187,7 @@ Some binds differ slightly between the laptop and desktop keybinding profiles (a
 The default theme is **Ink**: ink and bone, square corners, 1px hairlines, a text-only bar and one orange accent, which marks only things waiting for you. Terminal and Neovim colours follow the Landmark editor scheme: blue for declarations, green for values, yellow for comments, purple for annotations, everything else plain. It comes in `ink-dark` and `ink-light`, each with a 1-bit dithered wallpaper.
 
 - `theme-toggle` (SUPER + CTRL + T, or "Light / dark" in the main menu) flips between `ink-dark` and `ink-light`
-- `theme-set <name>` switches to any folder in [themes](themes); `theme-set` alone lists them
+- `theme-set <name>` switches to any folder in [themes](themes) (or pick one under Theme in the settings menu, SUPER + Escape); `theme-set` alone lists them
 - Each theme folder holds colours for waybar, walker, alacritty, hyprland, hyprlock, mako, swayosd, gtk, btop and neovim, plus optional `starship.toml`, `mode` (dark/light, drives GTK) and `backgrounds/`
 - [everforest](themes/everforest) is still there: `theme-set everforest`
 - Neovim: link the theme into LazyVim once, `ln -snf ~/.local/share/dotfiles/current/theme/neovim.lua ~/.config/nvim/lua/plugins/theme.lua`
