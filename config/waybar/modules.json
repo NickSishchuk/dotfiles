@@ -130,6 +130,14 @@
     "on-click": "alacritty --class=local.impala -e impala"
   },
 
+  // Weather from wttr.in: wind | temperature | humidity | pressure
+  "custom/weather": {
+    "format": "{}",
+    "interval": 600,
+    "exec": "curl -s 'wttr.in/Kharkiv?format=%w+|+%t+|+%h+|+%P' 2>/dev/null || echo 'N/A'",
+    "on-click": "xdg-open 'https://wttr.in/Kharkiv'"
+  },
+
   // Quicklinks
   "custom/brightness": {
     "format": "",

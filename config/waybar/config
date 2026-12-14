@@ -35,7 +35,8 @@
     // Modules Left
     "modules-left": [
         "hyprland/workspaces",
-        "custom/filemanager"
+        "custom/filemanager",
+        "custom/weather"
     ],
 
     // Modules Center

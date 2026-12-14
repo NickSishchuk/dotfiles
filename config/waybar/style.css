@@ -65,6 +65,7 @@ window#waybar {
 #custom-exit,
 #custom-brightness,
 #custom-hypridle,
+#custom-weather,
 #custom-filemanager {
     min-width: 12px;
     margin: 0 9px;
