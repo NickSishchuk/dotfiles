@@ -159,7 +159,7 @@
   },
 "custom/filemanager": {
     "format": "sys",
-    "on-click": "mission-center",
+    "on-click": "missioncenter",
     "tooltip-format": "Open Mission Center"
 }
 }

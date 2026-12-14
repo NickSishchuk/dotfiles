@@ -20,6 +20,7 @@ grep
 bc
 eza
 starship
+gum
 
 # Hyprland Ecosystem
 hyprland
@@ -37,6 +38,7 @@ hyprshot
 # Wayland Tools & UI
 waybar
 mako
+libnotify
 walker
 swayosd
 swaybg
@@ -76,6 +78,7 @@ unzip
 plocate
 pacman-contrib
 power-profiles-daemon
+mission-center
 
 # Fonts, themes & icons
 ttf-jetbrains-mono-nerd

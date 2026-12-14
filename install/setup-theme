@@ -7,9 +7,9 @@ source "$SCRIPT_DIR/lib/helpers.sh"
 DOTFILES_DIR="$HOME/.local/share/dotfiles"
 
 # Set initial theme
-log_info "Setting up initial theme (ink-dark)..."
+log_info "Setting up initial theme (ink-soft-dark)..."
 mkdir -p "$DOTFILES_DIR/current"
-ln -snf "$DOTFILES_DIR/themes/ink-dark" "$DOTFILES_DIR/current/theme"
+ln -snf "$DOTFILES_DIR/themes/ink-soft-dark" "$DOTFILES_DIR/current/theme"
 ln -snf "$DOTFILES_DIR/current/theme/backgrounds/1-wave-dither.png" "$DOTFILES_DIR/current/background"
 
 mkdir -p "$HOME/.config/btop/themes"
@@ -28,4 +28,4 @@ bash "$DOTFILES_DIR/bin/theme-set" --gtk 2>/dev/null || log_detail "gsettings un
 gsettings set org.gnome.desktop.interface font-name 'BlexMono Nerd Font 11' || log_detail "gsettings unavailable, skipping font-name"
 gsettings set org.gnome.desktop.interface monospace-font-name 'BlexMono Nerd Font 11' || log_detail "gsettings unavailable, skipping monospace-font-name"
 
-log_success "Initial theme set (ink-dark)"
+log_success "Initial theme set (ink-soft-dark)"
