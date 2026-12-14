@@ -189,6 +189,7 @@ The default theme is **Ink**: ink and bone, square corners, 1px hairlines, a tex
 - `theme-toggle` (SUPER + CTRL + T, or "Light / dark" in the main menu) flips between `ink-dark` and `ink-light`
 - `theme-set <name>` switches to any folder in [themes](themes) (or pick one under Theme in the settings menu, SUPER + Escape); `theme-set` alone lists them
 - Each theme folder holds colours for waybar, walker, alacritty, hyprland, hyprlock, mako, swayosd, gtk, btop and neovim, plus optional `starship.toml`, `mode` (dark/light, drives GTK) and `backgrounds/`
+- `ink-soft-dark` and `ink-soft-light` are lower-contrast versions (warm charcoal and grey paper, about 8–9:1 text instead of 14:1+); SUPER + CTRL + T flips between those two when one is active
 - [everforest](themes/everforest) is still there: `theme-set everforest`
 - Neovim: link the theme into LazyVim once, `ln -snf ~/.local/share/dotfiles/current/theme/neovim.lua ~/.config/nvim/lua/plugins/theme.lua`
 

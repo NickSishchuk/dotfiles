@@ -1,0 +1,38 @@
+# Ink Soft Dark — ANSI hues are the Landmark IntelliJ scheme
+[colors.primary]
+background = "#2a2826"
+foreground = "#cbc2b0"
+dim_foreground = "#aaa293"
+
+[colors.normal]
+black   = "#3a3734"
+red     = "#e07a7a"
+green   = "#a9c08f"
+yellow  = "#dcbf72"
+blue    = "#86b2d8"
+magenta = "#bda6dc"
+cyan    = "#8fb8b0"
+white   = "#cbc2b0"
+
+[colors.bright]
+black   = "#9a9386"
+red     = "#e07a7a"
+green   = "#a9c08f"
+yellow  = "#dcbf72"
+blue    = "#86b2d8"
+magenta = "#bda6dc"
+cyan    = "#8fb8b0"
+white   = "#e0d8c8"
+
+[colors.cursor]
+text   = "#2a2826"
+cursor = "#e0935a"
+
+[colors.selection]
+text       = "CellForeground"
+background = "#3d3a36"
+
+# Colour 208 is the accent, so starship and scripts can use it in any theme
+[[colors.indexed_colors]]
+index = 208
+color = "#e0935a"
