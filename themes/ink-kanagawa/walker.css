@@ -1,0 +1,10 @@
+/* Ink Kanagawa (Dragon) */
+@define-color selected-text #b6927b;
+@define-color text #c5c9c5;
+@define-color base #282727;
+@define-color border #c5c9c5;
+@define-color foreground #c5c9c5;
+@define-color background #282727;
+@define-color muted #9e9b93;
+@define-color rule #625e5a;
+@define-color accent #b6927b;

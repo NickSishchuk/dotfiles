@@ -1,0 +1,18 @@
+# Ink Kanagawa (Dragon): "~ main ❯" — path muted, branch in Landmark yellow, prompt in the accent (colour 208)
+add_newline = true
+command_timeout = 200
+format = "$directory$git_branch$character"
+
+[character]
+success_symbol = "[❯](208)"
+error_symbol = "[❯](red)"
+
+[directory]
+style = "bright-black"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+style = "yellow"
+symbol = ""
+format = "[$branch]($style) "
