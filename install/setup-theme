@@ -23,9 +23,8 @@ ln -snf "$DOTFILES_DIR/current/theme/starship.toml" "$HOME/.config/starship.toml
 
 # gsettings needs a D-Bus session bus; guard so a missing bus (e.g. no login
 # session yet) doesn't abort theme setup before the symlinks above take effect.
-gsettings set org.gnome.desktop.interface color-scheme "prefer-dark" || log_detail "gsettings unavailable, skipping color-scheme"
-gsettings set org.gnome.desktop.interface gtk-theme "Adwaita-dark" || log_detail "gsettings unavailable, skipping gtk-theme"
-gsettings set org.gnome.desktop.interface icon-theme "Yaru-dark" || log_detail "gsettings unavailable, skipping icon-theme"
+# Light/dark and icons come from the theme folder (mode, icons.theme), same as theme-set.
+bash "$DOTFILES_DIR/bin/theme-set" --gtk 2>/dev/null || log_detail "gsettings unavailable, skipping GTK/icon theme"
 gsettings set org.gnome.desktop.interface font-name 'BlexMono Nerd Font 11' || log_detail "gsettings unavailable, skipping font-name"
 gsettings set org.gnome.desktop.interface monospace-font-name 'BlexMono Nerd Font 11' || log_detail "gsettings unavailable, skipping monospace-font-name"
 

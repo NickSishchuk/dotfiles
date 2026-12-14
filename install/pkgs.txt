@@ -84,7 +84,6 @@ noto-fonts
 noto-fonts-emoji
 otf-font-awesome
 yaru-icon-theme
-kora-icon-theme
 gnome-themes-extra
 
 # Applications

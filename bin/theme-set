@@ -56,8 +56,10 @@ old_bg=$(basename "$(readlink "$DOTFILES_DIR/current/background" 2>/dev/null)")
 mapfile -t backgrounds < <(find "$DIR/backgrounds" -type f 2>/dev/null | sort)
 new_bg="${backgrounds[0]}"
 for b in "${backgrounds[@]}"; do [[ $(basename "$b") == "$old_bg" ]] && new_bg="$b"; done
+# Link through current/theme (like setup-theme does), so theme-bg-next finds the
+# current wallpaper in its list and moves to the next one instead of the first.
 if [[ -n $new_bg ]]; then
-  ln -snf "$new_bg" "$DOTFILES_DIR/current/background"
+  ln -snf "$CURRENT_LINK/backgrounds/$(basename "$new_bg")" "$DOTFILES_DIR/current/background"
 fi
 
 # Prompt: a theme may ship its own starship.toml
