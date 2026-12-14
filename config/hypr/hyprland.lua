@@ -11,6 +11,7 @@ require("~/.local/share/dotfiles/default/hypr/conf/desktop-keybindings")
 require("~/.local/share/dotfiles/default/hypr/conf/looknfeel")
 require("~/.local/share/dotfiles/default/hypr/conf/windowrules")
 require("~/.local/share/dotfiles/default/hypr/conf/layerrules")
+require("~/.local/share/dotfiles/default/hypr/conf/settings")
 
 --- The theme is optional: a theme without a hyprland.lua just keeps the default
 --- border colour instead of breaking the whole config.

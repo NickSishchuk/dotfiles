@@ -29,6 +29,11 @@ text = "Keybindings"
 actions = { "keybindings" = "menu-keybindings" }
 
 [[entries]]
+icon = ""
+text = "Settings"
+actions = { "settings" = "alacritty --class local.floating -e menu-settings" }
+
+[[entries]]
 icon = "󰐥"
 text = "System"
 actions = { "system" = "walker --theme menus -m menus:system --width 295 --minheight 1 --maxheight 600" }

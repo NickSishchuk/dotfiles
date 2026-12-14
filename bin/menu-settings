@@ -1,0 +1,92 @@
+#!/bin/bash
+# Settings menu (SUPER + Escape). Opens in a floating terminal:
+#   alacritty --class local.floating -e menu-settings
+#
+# Shows the live values from Hyprland. A change is saved to
+# ~/.config/dotfiles/settings.lua and applied at once by re-running
+# default/hypr/conf/settings.lua (which also holds the defaults).
+
+SETTINGS="$HOME/.config/dotfiles/settings.lua"
+APPLY="$HOME/.local/share/dotfiles/default/hypr/conf/settings.lua"
+
+# Live value of a Hyprland option: true/false or a number
+get() {
+  hyprctl -j getoption "$1" | jq -r 'if has("bool") then .bool elif has("int") then .int else .str end'
+}
+
+# Set one key in the settings file, keeping the others
+save() {
+  local key="$1" value="$2"
+  mkdir -p "$(dirname "$SETTINGS")"
+  [[ -f $SETTINGS ]] || printf 'return {\n}\n' >"$SETTINGS"
+  if grep -q "^    $key = " "$SETTINGS"; then
+    sed -i "s/^    $key = .*/    $key = $value,/" "$SETTINGS"
+  else
+    sed -i "s/^}$/    $key = $value,\n}/" "$SETTINGS"
+  fi
+}
+
+apply() {
+  local out
+  if ! out=$(hyprctl eval "dofile(\"$APPLY\")" 2>&1) || [[ $out != ok ]]; then
+    gum style --foreground 1 "Could not apply: $out"
+    sleep 3
+  fi
+}
+
+on_off() { [[ $1 == true ]] && echo on || echo off; }
+
+scanout_label() {
+  case "$1" in
+    0) echo off ;;
+    1) echo "all fullscreen apps" ;;
+    *) echo "games only" ;;
+  esac
+}
+
+pick() {
+  # pick <header> <current> <options...>
+  local header="$1" current="$2"
+  shift 2
+  gum choose --header "$header" --selected "$current" "$@"
+}
+
+while true; do
+  animations=$(get animations:enabled)
+  scanout=$(get render:direct_scanout)
+  cm=$(get render:cm_enabled)
+
+  choice=$(gum choose --header "Settings  (Esc to close)" \
+    "$(printf '%-20s %s' Animations "$(on_off "$animations")")" \
+    "$(printf '%-20s %s' 'Direct scanout' "$(scanout_label "$scanout")")" \
+    "$(printf '%-20s %s' 'Colour management' "$(on_off "$cm")")" \
+    "Reset to defaults") || exit 0
+
+  case "$choice" in
+    Animations*)
+      v=$(pick "Animations: off makes every window, workspace and menu change instant." \
+        "$(on_off "$animations")" on off) || continue
+      save animations "$([[ $v == on ]] && echo true || echo false)"
+      ;;
+    "Direct scanout"*)
+      v=$(pick "Direct scanout: fullscreen apps skip the compositor. Use 'games only' if fullscreen video flickers." \
+        "$(scanout_label "$scanout")" off "all fullscreen apps" "games only") || continue
+      case "$v" in
+        off) save direct_scanout 0 ;;
+        "all fullscreen apps") save direct_scanout 1 ;;
+        *) save direct_scanout 2 ;;
+      esac
+      ;;
+    "Colour management"*)
+      v=$(pick "Colour management: only does useful work on HDR or wide-gamut monitors." \
+        "$(on_off "$cm")" on off) || continue
+      save color_management "$([[ $v == on ]] && echo true || echo false)"
+      ;;
+    "Reset to defaults")
+      gum confirm "Forget all changes and go back to the defaults?" || continue
+      rm -f "$SETTINGS"
+      ;;
+  esac
+
+  apply
+done

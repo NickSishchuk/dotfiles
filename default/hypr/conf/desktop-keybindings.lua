@@ -69,7 +69,7 @@ bind(M .. "CTRL + T", exec("theme-toggle"),         "Toggle light/dark theme")
 
 -- Walker and Elephant
 bind(M .. "R",         exec("walker"), "Launch application launcher")
-bind(M .. "Escape",    exec("walker --theme menus -m menus:system --width 150 --minheight 1 --maxheight 600"), "System menu")
+bind(M .. "Escape",    exec("alacritty --class local.floating -e menu-settings"), "Settings menu")
 bind("Print",          exec("sh -c 'hyprshot -m region --clipboard-only'"), "Screenshot to clipboard")
 bind(M .. "Print",     exec("walker --theme menus -m menus:screenshots --width 295 --minheight 1 --maxheight 600"), "Screenshot menu")
 bind(M .. "V",         exec("walker -m clipboard"), "Clipboard history")
@@ -106,4 +106,4 @@ bind("XF86AudioPrev",  exec("swayosd-client --playerctl previous"),   "Previous 
 
 -- Lock
 -- "XF86Lock" is not a key name xkbcommon knows, and 0.57 rejects unknown keys.
--- Lock from the system menu (SUPER + Escape) or let hypridle do it.
+-- Lock from the system menu (Main menu > System) or let hypridle do it.

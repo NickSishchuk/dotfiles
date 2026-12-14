@@ -92,13 +92,14 @@ The installer [detects your hardware](install/setup-by-hardware):
 - **Laptop/Desktop** - Uses brightnessctl or ddcutil respectively, applies proper Hyprland keybinding profiles
 - **Monitor Configuration** - Checks your monitor's highest resolution and refresh rate with `hyprctl monitors` and creates an appropriate `monitors.lua` (only works if Hyprland is already running when you install — otherwise it keeps the default and can be re-run later)
 - **Nvidia GPUs** - Detects Nvidia cards and applies [Nvidia-specific setup](install/setup-nvidia) with proper Hyprland env configs
+- **Older Intel GPUs** - On Intel graphics up to Haswell, installs `libva-intel-driver` and sets `LIBVA_DRIVER_NAME=i965` in `~/.config/uwsm/env` so hardware video decoding works
 </details>
 
 <details>
 <summary><b>Configuration & Theming</b></summary>
 
 - Replaces configuration files in `~/.config` with the [config](config) directory contents
-- Sets up the Everforest theme via [theme setup](install/setup-theme)
+- Sets up the Ink theme via [theme setup](install/setup-theme)
 - Some files live in the [default](default) directory - these are git synced and will get overwritten with updates
 </details>
 
@@ -159,7 +160,8 @@ Just press SUPER + ALT + Space -> keybindings - all bindings nicely sorted here
 **Walker & Elephant:**
 - SUPER + R = Open Walker (app launcher)
 - SUPER + ALT + Space = Main menu
-- SUPER + Escape = System menu (lock/suspend/restart/shutdown)
+- SUPER + Escape = Settings menu (animations, direct scanout, colour management)
+- Main menu > System = lock/suspend/restart/shutdown
 - SUPER + V = Clipboard history
 - SUPER + Print = Screenshot menu
 - Print = Screenshot region to clipboard
@@ -167,6 +169,7 @@ Just press SUPER + ALT + Space -> keybindings - all bindings nicely sorted here
 
 **Wallpaper & theming:**
 - SUPER + CTRL + W = Open Waypaper (pick a wallpaper)
+- SUPER + CTRL + T = Toggle light/dark theme
 - Next wallpaper (from the main menu) = cycle your own backgrounds
 
 **Display & media:**
@@ -188,6 +191,14 @@ The default theme is **Ink**: ink and bone, square corners, 1px hairlines, a tex
 - Each theme folder holds colours for waybar, walker, alacritty, hyprland, hyprlock, mako, swayosd, gtk, btop and neovim, plus optional `starship.toml`, `mode` (dark/light, drives GTK) and `backgrounds/`
 - [everforest](themes/everforest) is still there: `theme-set everforest`
 - Neovim: link the theme into LazyVim once, `ln -snf ~/.local/share/dotfiles/current/theme/neovim.lua ~/.config/nvim/lua/plugins/theme.lua`
+
+### Performance
+
+The defaults are tuned to stay light even on an old integrated GPU driving a 4K screen:
+
+- Opaque windows, no shadows, and a cheap 1-pass blur only behind waybar, notifications, the OSD and walker (ink turns blur off completely)
+- Animations off, direct scanout for fullscreen games, colour management off. Change these from the settings menu (SUPER + Escape); your choices are saved in `~/.config/dotfiles/settings.lua` and the defaults live in [settings.lua](default/hypr/conf/settings.lua)
+- [makepkg.conf](config/pacman/makepkg.conf) builds AUR packages with `-march=native` on all cores. Packages built this way may not run on a different CPU
 
 ### Customizing Configs
 
