@@ -83,6 +83,8 @@ setsid uwsm app -- swayosd-server >/dev/null 2>&1 &
 pkill -x swaybg
 setsid uwsm app -- swaybg -i "$DOTFILES_DIR/current/background" -m fill >/dev/null 2>&1 &
 
-restart-walker >/dev/null 2>&1 &
+# setsid: the restart must outlive the terminal that called theme-set
+# (e.g. the settings menu), or it dies after stopping elephant
+setsid restart-walker >/dev/null 2>&1 &
 
 notify-send "Theme" "$THEME" -t 1500

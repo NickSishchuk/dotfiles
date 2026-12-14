@@ -2,7 +2,7 @@
 # Waybar metrics that can be switched off in the settings menu (SUPER + Escape).
 # A switched-off metric prints nothing, and waybar hides the module.
 #   bar-metric cpu      cpu usage since the last call
-#   bar-metric memory   RAM in use (total minus available)
+#   bar-metric memory   RAM in use in GiB (total minus available)
 
 SETTINGS="$HOME/.config/dotfiles/settings.lua"
 
@@ -27,6 +27,6 @@ case "$1" in
   memory)
     enabled memory || exit 0
     awk '/^MemTotal:/ { t = $2 } /^MemAvailable:/ { a = $2 }
-         END { printf "ram %02d%%\n", (t - a) * 100 / t + 0.5 }' /proc/meminfo
+         END { printf "ram %.1fg\n", (t - a) / 1048576 }' /proc/meminfo
     ;;
 esac

@@ -2,7 +2,12 @@
 
 killall elephant walker 2>/dev/null
 
-sleep 0.5
+# Wait (up to 3s) until both have really exited: the checks below only start
+# what isn't running, so one still shutting down would never come back.
+for _ in {1..30}; do
+  pgrep -x elephant >/dev/null || pgrep -x walker >/dev/null || break
+  sleep 0.1
+done
 
 # Start walker if not already running
 if ! pgrep -x walker >/dev/null 2>&1; then

@@ -73,6 +73,7 @@ while true; do
     "$(printf '%-20s %s' 'Colour management' "$(on_off "$cm")")" \
     "$(printf '%-20s %s' 'Bar: cpu' "$(bar_state cpu)")" \
     "$(printf '%-20s %s' 'Bar: ram' "$(bar_state memory)")" \
+    "Restart launcher" \
     "Reset to defaults") || exit 0
 
   case "$choice" in
@@ -105,6 +106,12 @@ while true; do
       ;;
     "Bar: cpu"*) bar_toggle cpu; continue ;;
     "Bar: ram"*) bar_toggle memory; continue ;;
+    "Restart launcher")
+      # Walker (SUPER + R) stuck on "waiting for elephant": restart both
+      setsid restart-walker >/dev/null 2>&1 &
+      gum spin --title "Restarting launcher..." -- sleep 2
+      continue
+      ;;
     "Reset to defaults")
       gum confirm "Forget all changes and go back to the defaults?" || continue
       rm -f "$SETTINGS"
