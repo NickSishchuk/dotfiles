@@ -39,6 +39,7 @@ hyprshot
 waybar
 mako
 libnotify
+xorg-xrandr
 walker
 swayosd
 swaybg

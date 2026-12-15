@@ -7,6 +7,8 @@ hl.on("hyprland.start", function()
     -- light/dark GTK + icon theme follow the current theme folder
     hl.exec_cmd("~/.local/share/dotfiles/bin/theme-set --gtk")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+    -- X11 games default to the primary monitor; make that the main screen
+    hl.exec_cmd("~/.local/share/dotfiles/bin/xwayland-primary")
 
     -- ===== Daemons/Services =====
     hl.exec_cmd("uwsm app -- mako")

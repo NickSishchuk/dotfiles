@@ -1,0 +1,21 @@
+#!/bin/bash
+# Make X11 games (Steam, Proton, Wine) use the main screen.
+# XWayland has no primary monitor by default, so games pick whichever is
+# listed first, often the smaller screen. This sets the primary to Hyprland's
+# cursor.default_monitor (see monitors.lua), or to the largest screen if unset.
+# Runs at login from autostart.lua.
+
+export DISPLAY="${DISPLAY:-:0}"
+
+target=$(hyprctl -j getoption cursor:default_monitor | jq -r '.str // empty')
+if [[ -z $target || $target == "[[EMPTY]]" ]]; then
+  target=$(hyprctl -j monitors | jq -r 'max_by(.width * .height) | .name')
+fi
+[[ -n $target ]] || exit 0
+
+# XWayland can start a moment after Hyprland: retry for up to 10 seconds
+for _ in {1..20}; do
+  xrandr --output "$target" --primary 2>/dev/null && exit 0
+  sleep 0.5
+done
+exit 1
