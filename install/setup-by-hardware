@@ -67,7 +67,7 @@ if command -v hyprctl &>/dev/null && hyprctl monitors &>/dev/null; then
   # Parse hyprctl output and extract highest mode for each monitor
   hyprctl monitors | awk '
     /^Monitor / {
-      if (monitor) printf "hl.monitor({ output = \"%s\", mode = \"%s\", position = \"auto\", scale = 1 })\n", monitor, mode
+      if (monitor) emit()
       monitor = $2
       gsub(/[()]/, "", monitor)
       mode = ""
@@ -94,8 +94,15 @@ if command -v hyprctl &>/dev/null && hyprctl monitors &>/dev/null; then
         }
       }
     }
+    function emit(  res, wh) {
+      printf "hl.monitor({ output = \"%s\", mode = \"%s\", position = \"auto\", scale = 1 })\n", monitor, mode
+      split(mode, res, "@"); split(res[1], wh, "x")
+      if (wh[1] * wh[2] > best_area) { best_area = wh[1] * wh[2]; best = monitor }
+    }
     END {
-      if (monitor && mode) printf "hl.monitor({ output = \"%s\", mode = \"%s\", position = \"auto\", scale = 1 })\n", monitor, mode
+      if (monitor && mode) emit()
+      # Start the cursor (and focus) on the largest screen, not whichever was detected first
+      if (best) printf "\nhl.config({ cursor = { default_monitor = \"%s\" } })\n", best
     }
   ' >> "$TEMP_CONF"
 
