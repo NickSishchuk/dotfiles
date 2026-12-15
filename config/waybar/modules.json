@@ -60,7 +60,7 @@
 
     // Clock
   "clock": {
-    "format": "{:%a %d.%m.%Y — %H:%M}",
+    "format": "{:%a %d.%m.%Y | %H:%M}",
     "format-alt": "{:%d %B %Y}",
     "tooltip": false
   },
